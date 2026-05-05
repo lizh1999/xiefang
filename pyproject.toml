@@ -1,0 +1,12 @@
+[project]
+name = "xiefang-resume"
+version = "0.1.0"
+description = "谢芳个人简历 — HTML 排版 + PDF 导出"
+requires-python = ">=3.11"
+dependencies = [
+    "playwright>=1.59",
+    "python-docx>=1.2",
+]
+
+[project.scripts]
+export-pdf = "scripts.export_pdf:main"

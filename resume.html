@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>谢芳 - 简历</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    color: #3D3D3D;
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    margin: 0 auto;
+    background: #F8F5F2;
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  :root {
+    --primary: #8B7D7B;
+    --bg: #F8F5F2;
+    --text: #3D3D3D;
+    --sub: #666;
+    --light: rgba(139, 125, 123, 0.07);
+  }
+
+  /* ===== HEADER — photo + name + intro merged ===== */
+  .header {
+    background: var(--primary);
+    color: #fff;
+    padding: 26px 34px;
+    display: flex;
+    gap: 22px;
+  }
+
+  .photo-frame {
+    width: 96px;
+    height: 120px;
+    border-radius: 5px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .header-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+  .name-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 2px;
+  }
+  .name {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 8px;
+  }
+  .job-target {
+    font-size: 13.5px;
+    letter-spacing: 2px;
+    opacity: 0.82;
+  }
+
+  .contact-row {
+    font-size: 12px;
+    opacity: 0.75;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .contact-row span + span::before {
+    content: "·";
+    margin: 0 10px;
+    opacity: 0.5;
+  }
+
+  .intro {
+    font-size: 12px;
+    line-height: 1.75;
+    opacity: 0.88;
+    letter-spacing: 0.3px;
+  }
+
+  /* ===== MAIN ===== */
+  .main {
+    padding: 16px 34px 20px;
+  }
+
+  /* Section heading */
+  .sec {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 10px;
+  }
+  .sec:first-child { margin-top: 0; }
+  .sec-cn {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 2px;
+  }
+  .sec-en {
+    font-size: 11.5px;
+    color: #c0b8b6;
+    letter-spacing: 1px;
+  }
+  .sec-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--primary) 0%, transparent 100%);
+    opacity: 0.2;
+  }
+
+  /* Company row */
+  .company-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 12px;
+    margin: 2px 0 6px;
+    background: var(--light);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 3px 3px 0;
+  }
+  .company-name {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+  .company-role {
+    font-weight: 400;
+    color: var(--primary);
+    font-size: 12.5px;
+    margin-left: 10px;
+    letter-spacing: 1px;
+  }
+  .company-date {
+    font-size: 11.5px;
+    color: #999;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+
+  /* Content item — bold keyword + description, no bullets */
+  .item {
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: var(--sub);
+    margin-bottom: 5px;
+  }
+  .item b {
+    color: var(--text);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  /* Highlight card — cases grid */
+  .cases {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 8px 0 2px;
+  }
+  .case-card {
+    background: var(--bg);
+    border: 1px solid rgba(139, 125, 123, 0.18);
+    padding: 7px 14px;
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 1.75;
+    color: var(--text);
+  }
+  .case-card .case-name {
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+    font-size: 12.5px;
+  }
+  .case-card .case-data {
+    color: var(--sub);
+    font-size: 11.5px;
+  }
+
+  /* Intern entries in education */
+  .intern-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0 2px;
+  }
+  .intern-name {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--text);
+  }
+  .intern-role {
+    font-weight: 400;
+    color: var(--primary);
+    font-size: 12px;
+    margin-left: 8px;
+  }
+  .intern-date {
+    font-size: 11.5px;
+    color: #aaa;
+    flex-shrink: 0;
+  }
+
+  /* Education detail */
+  .edu-info {
+    font-size: 12.5px;
+    color: var(--sub);
+    margin-top: 3px;
+  }
+
+  /* Skills */
+  .skill {
+    font-size: 12.5px;
+    line-height: 1.85;
+    color: var(--sub);
+    margin-bottom: 3px;
+  }
+  .skill b {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  @media print {
+    body { margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER: photo + info + intro merged ===== -->
+<div class="header">
+  <div class="photo-frame">
+    <img src="photo.jpg" alt="谢芳">
+  </div>
+  <div class="header-body">
+    <div class="name-row">
+      <span class="name">谢 芳</span>
+      <span class="job-target">短视频编导 / AIGC 视频编导</span>
+    </div>
+    <div class="contact-row">
+      <span>1999 年 6 月</span>
+      <span>上海</span>
+      <span>18049986672</span>
+      <span>leahkids@foxmail.com</span>
+    </div>
+    <p class="intro">4 年+短视频编导经验，历经乙方服务商（微盟）与甲方品牌（韩束）双视角，个人负责项目月 GMV 400W+。擅长基于投放数据快速迭代千川直播引流脚本，同时具备 AIGC 全流程创作能力，可独立完成从 AI 生图、生视频到剪辑成片的完整链路。</p>
+  </div>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div class="main">
+
+  <!-- 工作经历 -->
+  <div class="sec">
+    <span class="sec-cn">工作经历</span>
+    <span class="sec-en">Experience</span>
+    <span class="sec-line"></span>
+  </div>
+
+  <div class="company-row">
+    <div>
+      <span class="company-name">上海上美化妆品股份有限公司</span>
+      <span class="company-role">短视频编导</span>
+    </div>
+    <span class="company-date">2025.09 - 至今</span>
+  </div>
+  <p class="item"><b>内容策划与执行</b> &ensp;负责韩束千川直播引流短视频策划，挖掘产品卖点与用户痛点，基于投放数据快速迭代脚本，统筹拍摄、选角、场景搭建及跟拍，为视频数据负责。</p>
+  <p class="item"><b>KOC/KOL 内容二次利用</b> &ensp;筛选优质种草视频，提炼高转化内容点，协同剪辑完成二次混剪，延长素材生命周期，提升投放素材多样性。</p>
+  <p class="item"><b>高效复盘机制</b> &ensp;按周组织内容复盘会，基于数据与剪辑团队高频沟通，识别素材优劣，梳理可复用方法论，提升团队产出效率。</p>
+  <p class="item"><b>热点与竞品追踪</b> &ensp;实时追踪抖音热点及竞品爆量素材，拆解高转化逻辑并快速复用，持续优化脚本。</p>
+  <p class="item"><b>AIGC 视频创作</b> &ensp;熟练使用主流 AIGC 工具，独立完成全流程创作，产出短剧、商业化视频、实拍混搭 AI、猎奇、口播等多类型素材，沉淀可复用模板。</p>
+
+  <div class="cases">
+    <div class="case-card">
+      <div class="case-name">377 美白洁面</div>
+      <div class="case-data">月消耗 200W+ ｜ 退后 ROI 2.01 ｜ 单条最高 27W</div>
+    </div>
+    <div class="case-card">
+      <div class="case-name">玻色因喷雾</div>
+      <div class="case-data">月消耗 120W+ ｜ 退后 ROI 1.95 ｜ 单条最高 18W</div>
+    </div>
+  </div>
+
+  <div class="company-row" style="margin-top: 12px;">
+    <div>
+      <span class="company-name">微盟集团</span>
+      <span class="company-role">短视频编导</span>
+    </div>
+    <span class="company-date">2021.07 - 2025.09</span>
+  </div>
+  <p class="item"><b>多类型项目产出</b> &ensp;独立负责广点通、千川、快手等平台信息流短视频脚本及拍摄，个人累计产出 5000+ 条短视频、创作 400+ 条广告脚本，个人负责素材年均消耗 4000 万+，覆盖电商、金融、教育、网服等行业，服务项目 100+ 个。</p>
+  <p class="item"><b>爆量拆解与素材迭代</b> &ensp;拆解大盘爆量视频特征，输出高转化脚本；对跑量素材进行前贴修改、混剪、二创，规避平台审核点，提升投放效果，对项目数据结果负责。</p>
+  <p class="item"><b>拍摄统筹与资源整合</b> &ensp;统筹全流程，与多岗位高效协作，灵活调整画面风格以适应不同平台及受众；拥有江浙沪演员资源及上海多类型外拍场地资源。</p>
+
+  <!-- 教育背景 -->
+  <div class="sec">
+    <span class="sec-cn">教育背景</span>
+    <span class="sec-en">Education</span>
+    <span class="sec-line"></span>
+  </div>
+  <div class="company-row">
+    <div>
+      <span class="company-name">上海政法学院</span>
+      <span class="company-role">广播电视学 · 本科</span>
+    </div>
+    <span class="company-date">2017.09 - 2021.06</span>
+  </div>
+  <p class="edu-info">GPA 3.4 / 4.0 &emsp; 学院宣传部部长 &emsp; 院级、校级优秀学生干部</p>
+  <div class="intern-row">
+    <div>
+      <span class="intern-name">上海电视台《我们退休啦》</span>
+      <span class="intern-role">编导（实习）</span>
+    </div>
+    <span class="intern-date">2020.11 - 2021.02</span>
+  </div>
+  <p class="edu-info">负责选题策划、棚内互动与外拍内容设计、脚本撰写及录制把控；独立完成节目粗剪，运营抖音及微信视频号。</p>
+  <div class="intern-row">
+    <div>
+      <span class="intern-name">爱奇艺</span>
+      <span class="intern-role">短视频编导（实习）</span>
+    </div>
+    <span class="intern-date">2020.03 - 2020.10</span>
+  </div>
+  <p class="edu-info">基于真人秀拍摄内容结合时下热点策划制作短视频 70+ 条，协助把控整体内容方向并对接宣推运营。</p>
+
+  <!-- 专业技能 -->
+  <div class="sec">
+    <span class="sec-cn">专业技能</span>
+    <span class="sec-en">Competence</span>
+    <span class="sec-line"></span>
+  </div>
+  <p class="skill"><b>视频制作</b> &ensp;剪映、Premiere、After Effects、Photoshop、Office</p>
+  <p class="skill"><b>AIGC 工具</b> &ensp;Nano Banana Pro、Midjourney、GPT Image-2 等图片模型；即梦、可灵、Vidu、Veo 等视频模型；ComfyUI、Tapnow、LibTV 等多模型整合平台</p>
+
+</div>
+</body>
+</html>
